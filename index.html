@@ -890,5 +890,52 @@ body[data-ch=intro] .who{visibility:hidden}
   }
 })();
 </script>
+   <script>
+/* ===== EXTRAS: stars instead of hearts + a girl character ===== */
+(function () {
+
+  /* --- STARS: change the color if you like --- */
+  var STAR_COLOR = '#ffd98a';
+
+  /* --- GIRL: change any color you like --- */
+  var GIRL = {
+    h: '#5a2e1e',   // hair
+    r: '#ff4f7a',   // hair bow
+    s: '#f2c6a0',   // skin
+    e: '#1a1020',   // eyes
+    c: '#ff7d96',   // dress
+    b: '#7a2e4a'    // shoes
+  };
+
+  var BODY = ['..hhhhrr', '.hhhhhrr', 'hhsssshh', 'hsessesh', 'hssssssh', 'hhsssshh', 'hhcccchh', 'sccccccs', '.cccccc.', 'cccccccc'];
+  var STEP = ['.s....s.', '.bb..bb.'], STAND = ['..s..s..', '..bb.bb.'];
+
+  function pixels(rows, pal, size, cls) {
+    var r = '';
+    rows.forEach(function (row, y) {
+      row.split('').slice(0, 8).forEach(function (ch, x) {
+        if (pal[ch]) r += '<rect x="' + x + '" y="' + y + '" width="1" height="1" fill="' + pal[ch] + '"/>';
+      });
+    });
+    return '<svg class="' + cls + '" viewBox="0 0 8 ' + rows.length + '" width="' + 8 * size + '" height="' + rows.length * size + '" shape-rendering="crispEdges" aria-hidden="true">' + r + '</svg>';
+  }
+  var me = document.getElementById('g-me');
+  if (me) me.innerHTML = pixels(BODY.concat(STEP), GIRL, 5, 'fa') + pixels(BODY.concat(STAND), GIRL, 5, 'fb');
+
+  var D = 'M3 0h1v1h-1zM2 1h3v1h-3zM0 2h7v1h-7zM1 3h5v1h-5zM2 4h3v1h-3zM1 5h2v1h-2zM4 5h2v1h-2zM1 6h1v1h-1zM5 6h1v1h-1z';
+  function star(size) {
+    return '<svg data-star="1" viewBox="0 0 7 7" width="' + size + '" height="' + size + '" shape-rendering="crispEdges" aria-hidden="true"><path d="' + D + '" fill="' + STAR_COLOR + '"/></svg>';
+  }
+  function swap() {
+    document.querySelectorAll('.gheart, .burst i').forEach(function (el) {
+      if (!el.querySelector('[data-star]')) el.innerHTML = star(el.classList.contains('gheart') ? 28 : 22);
+    });
+    var hud = document.querySelector('.hud svg:not([data-star])');
+    if (hud) hud.outerHTML = star(20);
+  }
+  swap();
+  new MutationObserver(swap).observe(document.body, { childList: true, subtree: true });
+})();
+</script>
 </body>
 </html>
